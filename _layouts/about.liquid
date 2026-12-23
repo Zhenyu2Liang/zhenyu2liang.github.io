@@ -4,8 +4,14 @@ layout: default
 <div class="post container">
   <section class="intro" aria-labelledby="profile-name">
     <svg class="profile-waves" viewBox="0 0 840 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="none" stroke="currentColor" stroke-width="1"></path>
-      <path fill="currentColor"></path>
+      <defs>
+        <linearGradient id="wave-gradient" gradientUnits="userSpaceOnUse" x1="200" x2="800">
+          <stop stop-color="var(--global-theme-color)"></stop>
+          <stop offset="1" stop-color="var(--global-accent-color)"></stop>
+        </linearGradient>
+      </defs>
+      <path fill="none" stroke="url(#wave-gradient)" stroke-width="1"></path>
+      <path fill="url(#wave-gradient)"></path>
     </svg>
     <script defer src="{{ '/assets/js/profile-waves.js' | relative_url | bust_file_cache }}"></script>
     <div class="identity">

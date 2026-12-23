@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 360">
 <defs>
-  <linearGradient id="fade"><stop stop-color="#529eda" stop-opacity="0"/><stop offset=".55" stop-color="#3884c0"/><stop offset="1" stop-color="#3389ca"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="#0865ad" stop-opacity="0"/><stop offset=".35" stop-color="#0865ad"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
 </defs>
 <g fill="none" stroke="url(#fade)" stroke-width=".9">
   <path d="M0 240 C210 290 265 20 445 120 S655 275 840 34"/>
@@ -31,7 +31,7 @@
   <path d="M0 340 C210 165 265 320 445 295 S655 25 840 234"/>
   <path d="M0 344 C210 160 265 332 445 302 S655 15 840 242"/>
 </g>
-<g fill="#3385bb">
+<g fill="#0d9488">
   <circle cx="445" cy="120" r="4"/><circle cx="445" cy="197" r="3"/><circle cx="445" cy="281" r="3"/>
   <circle cx="271" cy="139" r="3"/><circle cx="734" cy="135" r="4"/><circle cx="596" cy="210" r="3"/>
 </g>
