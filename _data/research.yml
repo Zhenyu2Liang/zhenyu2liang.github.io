@@ -1,5 +1,5 @@
 - id: tensorization
-  title: Tensorizing evolutionary algorithms
+  title: EvoMO
   venue: IEEE TEVC · 2025
   image: tensorization.svg
   alt: A population of candidate solutions grouped into a stack of tensors for parallel processing
