@@ -487,7 +487,7 @@ body.fixed-top-nav {
 .paper-illustration {
   display: block;
   position: relative;
-  padding: 9px;
+  padding: 6px;
   border: 1px solid var(--global-divider-color);
   background: white;
   border-radius: 8px;
@@ -581,12 +581,32 @@ body:has(#figure-viewer[open]) {
     background: white;
   }
 
-  &:has(.figure-zoom[aria-pressed="true"]) .figure-panels {
+  &:has(.figure-zoom[aria-pressed="true"]) .figure-panels:has(> img + img) {
     width: 200%;
     img {
       max-width: none;
       max-height: none;
     }
+  }
+
+  // Size a single plot by its visible dimensions, including portrait figures.
+  .figure-panels:has(> img:only-child) {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    img {
+      --plot-width: min(100%, 65vh * var(--figure-ratio, 10));
+      flex: none;
+      width: var(--plot-width);
+      max-width: none;
+      max-height: none;
+      margin-inline: auto;
+    }
+  }
+
+  &:has(.figure-zoom[aria-pressed="true"]) .figure-panels > img:only-child {
+    --plot-width: min(200%, 130vh * var(--figure-ratio, 10));
   }
 
   .figure-panels {
@@ -636,8 +656,8 @@ body:has(#figure-viewer[open]) {
     margin-bottom: 28px;
 
     .paper-art {
-      max-width: 330px;
-      flex: 0 0 33%;
+      max-width: 270px;
+      flex: 0 0 30%;
       height: auto;
     }
 
@@ -1159,7 +1179,7 @@ footer.sticky-bottom {
 
     .paper-art {
       width: 100%;
-      max-width: 340px;
+      max-width: 250px;
       min-width: 0;
       padding: 0;
       margin: 0 auto 15px;

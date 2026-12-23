@@ -52,25 +52,21 @@ Enlarge figure: 放大查看
 Double magnification: 放大两倍
 View source: 查看原文
 Close figure: 关闭大图
-Fig. 1 (right): 图 1 右图
-TensorMOEA/D environmental selection: TensorMOEA/D 环境选择
-Tensor dataflow for batched neighborhood updates in TensorMOEA/D: TensorMOEA/D 邻域批量更新的张量数据流
-Figs. 1 & 2: 图 1、2
-TensorNSGA-III selection: TensorNSGA-III 选择机制
-Associating individuals with reference points by perpendicular distance: 按垂直距离将个体关联到参考点
-Random selection using indicator, mark and cache tensors: 基于指示、标记与缓存张量的随机选择
+"EvoMO: environmental selection in TensorMOEA/D": EvoMO 中 TensorMOEA/D 的环境选择
+Pseudocode and tensor dataflow for environmental selection in TensorMOEA/D: TensorMOEA/D 环境选择的伪代码与张量数据流
 Fig. 1: 图 1
+Fig. 2: 图 2
+Fig. 3: 图 3
+Random selection in TensorNSGA-III: TensorNSGA-III 的随机选择
+Indicator and mark tensors combine with a cache tensor to select individuals: 结合指示张量、标记张量和缓存张量选择个体
 EvoGO framework: EvoGO 算法框架
 Data preparation, model training and population generation in EvoGO: EvoGO 的数据准备、模型训练与种群生成过程
-Figs. 1 & 3: 图 1、3
-TensorRVEA selection and performance: TensorRVEA 选择机制与计算性能
-Reference vectors and angles used for selection in RVEA: RVEA 选择过程中的参考向量与夹角
-Time per generation on CPU and GPU as the DTLZ1 population size increases: DTLZ1 种群规模增大时 CPU 与 GPU 的每代运行时间
-Architecture encoding: 网络架构编码
-Encoding a segmentation network as a fixed-length sequence of 32 integers: 用 32 个整数构成的定长序列编码语义分割网络
-Adapted from Fig. 1: 据图 1 重绘
-No-wait flow shop schedule: 无等待流水车间调度
-Three jobs pass through three machines without waiting between operations: 三个工件依次通过三台机器，工序之间无需等待
+TensorRVEA selection: TensorRVEA 的选择机制
+Objective space partitioning and angle-penalized distance calculation in TensorRVEA: TensorRVEA 中的目标空间划分与角度惩罚距离计算
+Performance evaluation in CitySeg/MOP: CitySeg/MOP 的性能评估流程
+A network architecture is evaluated using a lookup table and a surrogate predictor: 通过查找表和代理模型评估网络架构的性能
+Tensorized population evolution for flow shop scheduling: 流水车间调度中的张量化种群进化
+Sequential crossover and mutation of individual schedules compared with parallel operations on the whole population: 逐个对调度方案进行交叉变异与对整个种群并行操作的对比
 
 # CV
 Curriculum Vitae: 个人简历

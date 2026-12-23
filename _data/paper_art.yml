@@ -1,21 +1,19 @@
 evomo:
-  keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速
+  keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速 TensorMOEA/D TensorMOEAD
   source: https://arxiv.org/pdf/2503.20286#page=6
-  figure: Fig. 1 (right)
-  caption: TensorMOEA/D environmental selection
+  figure: Fig. 1
+  caption: "EvoMO: environmental selection in TensorMOEA/D"
   panels:
     - file: evomo.png
-      alt: Tensor dataflow for batched neighborhood updates in TensorMOEA/D
+      alt: Pseudocode and tensor dataflow for environmental selection in TensorMOEA/D
 nsga3:
-  keywords: 演化计算 进化计算 高维多目标优化 张量化 GPU 加速
-  source: https://arxiv.org/pdf/2504.06067#page=3
-  figure: Figs. 1 & 2
-  caption: TensorNSGA-III selection
+  keywords: 演化计算 进化计算 高维多目标优化 张量化 GPU 加速 TensorNSGA-III
+  source: https://arxiv.org/pdf/2504.06067#page=5
+  figure: Fig. 2
+  caption: Random selection in TensorNSGA-III
   panels:
-    - file: nsga3-association.png
-      alt: Associating individuals with reference points by perpendicular distance
     - file: nsga3-selection.png
-      alt: Random selection using indicator, mark and cache tensors
+      alt: Indicator and mark tensors combine with a cache tensor to select individuals
 evogo:
   keywords: 演化计算 进化计算 生成式优化 生成学习 数据驱动 演化优化
   source: https://arxiv.org/pdf/2508.00380#page=5
@@ -26,27 +24,25 @@ evogo:
       alt: Data preparation, model training and population generation in EvoGO
 rvea:
   keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速 参考向量
-  source: https://arxiv.org/pdf/2404.01159#page=3
-  figure: Figs. 1 & 3
-  caption: TensorRVEA selection and performance
+  source: https://arxiv.org/pdf/2404.01159#page=4
+  figure: Fig. 2
+  caption: TensorRVEA selection
   panels:
     - file: rvea-selection.png
-      alt: Reference vectors and angles used for selection in RVEA
-    - file: rvea-runtime.png
-      alt: Time per generation on CPU and GPU as the DTLZ1 population size increases
+      alt: Objective space partitioning and angle-penalized distance calculation in TensorRVEA
 segmentation:
-  keywords: 多目标优化 基准测试 实时语义分割
-  source: https://arxiv.org/pdf/2404.16266#page=2
-  figure: Fig. 1
-  caption: Architecture encoding
+  keywords: 多目标优化 基准测试 实时语义分割 CitySeg/MOP CitySegMOP
+  source: https://arxiv.org/pdf/2404.16266#page=3
+  figure: Fig. 2
+  caption: Performance evaluation in CitySeg/MOP
   panels:
     - file: segmentation.png
-      alt: Encoding a segmentation network as a fixed-length sequence of 32 integers
+      alt: A network architecture is evaluated using a lookup table and a surrogate predictor
 scheduling:
   keywords: 多目标优化 流水车间调度 演化计算 进化计算 GPU 加速
-  source: https://www.joca.cn/EN/Y2024/V44/I5/1364#figureClass16300
-  figure: Adapted from Fig. 1
-  caption: No-wait flow shop schedule
+  source: https://www.joca.cn/article/2024/1001-9081/1001-9081-2024-44-5-1364.shtml#F3
+  figure: Fig. 3
+  caption: Tensorized population evolution for flow shop scheduling
   panels:
-    - file: scheduling.svg
-      alt: Three jobs pass through three machines without waiting between operations
+    - file: scheduling.jpg
+      alt: Sequential crossover and mutation of individual schedules compared with parallel operations on the whole population

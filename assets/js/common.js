@@ -36,8 +36,12 @@ if (figureViewer?.showModal) {
       figureViewer.querySelector("#figure-caption").textContent = link.dataset.caption;
       figureViewer.querySelector(".figure-credit span").textContent = link.dataset.figure;
       figureViewer.querySelector(".figure-credit a").href = link.href;
-      const images = Array.from(link.querySelectorAll("img"), (image) => {
+      const thumbnails = link.querySelectorAll("img");
+      const images = Array.from(thumbnails, (image) => {
         const full = image.cloneNode();
+        if (thumbnails.length === 1) {
+          full.onload = () => full.style.setProperty("--figure-ratio", full.naturalWidth / full.naturalHeight);
+        }
         full.loading = "eager";
         return full;
       });
