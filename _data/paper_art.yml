@@ -1,19 +1,25 @@
 # Two columns and three rows in assets/img/publication_preview/papers.webp.
 evomo:
+  keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速
   position: left top
   alt: Stacked tensor grids above a GPU
 nsga3:
+  keywords: 演化计算 进化计算 高维多目标优化 张量化 GPU 加速
   position: right top
   alt: Reference directions and points on a three-objective trade-off surface
 evogo:
+  keywords: 演化计算 进化计算 生成式优化 生成学习 数据驱动 演化优化
   position: left center
   alt: A generative network transforming a population of solutions
 rvea:
+  keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速 参考向量
   position: right center
   alt: A robotic arm alongside a fan of reference vectors
 segmentation:
+  keywords: 多目标优化 基准测试 实时语义分割
   position: left bottom
   alt: A street scene compared with its semantic segmentation mask
 scheduling:
+  keywords: 多目标优化 流水车间调度 演化计算 进化计算 GPU 加速
   position: right bottom
   alt: A flow shop production line and a Gantt chart of scheduled jobs

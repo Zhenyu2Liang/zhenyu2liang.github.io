@@ -2,19 +2,19 @@
   {% for item in entry.contents %}
     <li>
       <div class="cv-role">
-        <h3>{{ item.title | escape }}</h3>
-        <span class="when">{{ item.year }}</span>
+        <h3>{{ item.title | localize | escape }}</h3>
+        <span class="when">{{ item.year | localize }}</span>
       </div>
       <p>
-        {{ item.institution | escape }}
+        {{ item.institution | localize | escape }}
         {% if item.location -%}
-          <span class="cv-location"> · {{ item.location | escape }}</span>
+          <span class="cv-location"> · {{ item.location | localize | escape }}</span>
         {%- endif %}
       </p>
       {% if item.description %}
         <ul>
           {% for detail in item.description %}
-            <li>{{ detail | escape }}</li>
+            <li>{{ detail | localize | escape }}</li>
           {% endfor %}
         </ul>
       {% endif %}

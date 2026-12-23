@@ -30,7 +30,7 @@
           <path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/>
       {% endcase %}
     </svg>
-    {{ include.title }}
+    {{ include.title | localize }}
   </h2>
   <ul>
     {% for item in include.items %}
@@ -40,14 +40,14 @@
         {%- endif %}
         <div>
           {% if item.institution %}
-            <strong>{{ item.title | escape }}</strong>
-            <div class="institution">{{ item.institution | escape }}</div>
+            <strong>{{ item.title | localize | escape }}</strong>
+            <div class="institution">{{ item.institution | localize | escape }}</div>
           {% else %}
-            {{ item.title | escape }}
+            {{ item.title | localize | escape }}
           {% endif %}
         </div>
         {% if item.year -%}
-          <span class="when">{{ item.year }}</span>
+          <span class="when">{{ item.year | localize }}</span>
         {%- endif %}
       </li>
     {% endfor %}

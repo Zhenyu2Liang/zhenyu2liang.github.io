@@ -4,7 +4,7 @@ layout: default
 <div class="post">
   <header class="directory-header">
     <div class="container">
-      <h1 class="post-title{% if page.cv_pdf %} cv-heading{% endif %}">{{ page.heading | default: page.title }}</h1>
+      <h1 class="post-title{% if page.cv_pdf %} cv-heading{% endif %}">{{ page.heading | default: page.title | localize }}</h1>
       <img src="{{ page.motif | prepend: '/assets/img/' | relative_url | bust_file_cache }}" alt="" width="520" height="144">
     </div>
   </header>

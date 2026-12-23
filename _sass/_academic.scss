@@ -7,6 +7,29 @@ body {
   line-height: 1.6;
 }
 
+html:lang(zh) {
+  body {
+    font-family: "Roboto", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+
+  #navbar .navbar-brand,
+  .intro h1,
+  .post .post-title,
+  .post h2:not(.bibliography) {
+    font-family: inherit;
+    letter-spacing: 0.02em;
+  }
+
+  .intro .bio {
+    line-height: 1.85;
+  }
+
+  .news-list li {
+    grid-template-columns: 7em 1fr;
+    line-height: 1.75;
+  }
+}
+
 .home {
   overflow-x: clip;
 }
@@ -48,6 +71,31 @@ body.fixed-top-nav {
   .active .nav-link {
     border-color: var(--global-accent-color);
     font-weight: 500;
+  }
+
+  #language-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 34px;
+    margin-left: auto;
+    border-radius: 8px;
+    color: var(--global-theme-color);
+    background: var(--global-accent-bg);
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    @media (min-width: 768px) {
+      order: 1;
+      margin-left: 16px;
+    }
   }
 
   #light-toggle {
@@ -294,6 +342,7 @@ body.fixed-top-nav {
   }
 }
 
+.home-education,
 .highlights,
 .honors {
   border-top: 1px solid var(--global-divider-color);
@@ -322,6 +371,44 @@ body.fixed-top-nav {
     color: inherit;
     font-size: 1.1rem;
     margin-left: 3px;
+  }
+}
+
+.home-education {
+  padding-bottom: 30px;
+
+  ul {
+    display: grid;
+    gap: 12px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 8rem 1fr 1fr;
+    gap: 0 18px;
+    align-items: baseline;
+    font-size: 0.95rem;
+  }
+
+  strong {
+    font-weight: 500;
+    color: var(--global-heading-color);
+  }
+
+  @media (max-width: 991px) {
+    li {
+      grid-template-columns: 7rem 1fr;
+    }
+
+    .when {
+      grid-row: span 2;
+    }
+  }
+
+  @media (max-width: 575px) {
+    li {
+      grid-template-columns: 1fr;
+    }
   }
 }
 
@@ -712,6 +799,9 @@ footer.sticky-bottom {
       gap: 0;
       padding: 6px 0 16px;
     }
+    #language-toggle {
+      margin-right: 8px;
+    }
     .navbar-collapse {
       text-align: left !important;
     }
@@ -922,6 +1012,13 @@ footer.sticky-bottom {
     grid-template-columns: max-content 1fr;
     column-gap: 24px;
     justify-items: start;
+  }
+}
+
+@media (max-width: 389px) {
+  #navbar .navbar-brand {
+    font-size: 1.1rem;
+    gap: 6px;
   }
 }
 

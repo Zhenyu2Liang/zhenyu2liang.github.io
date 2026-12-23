@@ -1,4 +1,5 @@
 ---
+bilingual: true
 layout: directory
 motif: service-network.svg
 title: Service

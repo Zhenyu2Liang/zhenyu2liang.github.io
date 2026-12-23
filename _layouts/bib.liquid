@@ -9,7 +9,7 @@
           <span
             class="paper-illustration"
             role="img"
-            aria-label="{{ art.alt | escape }}"
+            aria-label="{{ art.alt | localize | escape }}"
             style="background-position: {{ art.position }}"
           ></span>
         {% elsif entry.preview contains '://' %}
@@ -47,7 +47,13 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="paper-info col" data-type="{{ entry.type }}" data-year="{{ entry.year }}" data-topic="{{ entry.preview | escape }}">
+  <div
+    id="{{entry.key}}"
+    class="paper-info col"
+    data-type="{{ entry.type }}"
+    data-year="{{ entry.year }}"
+    data-topic="{{ entry.preview | escape }} {{ site.data.paper_art[entry.preview].keywords | escape }}"
+  >
     <!-- Title -->
     <div class="title">
       {% if entry.preview and entry.abbr -%}
@@ -198,7 +204,9 @@
         </button>
       {% endif %}
       {% if entry.abstract %}
-        <button type="button" class="abstract btn btn-sm z-depth-0" aria-expanded="false" aria-controls="abstract-{{ entry.key }}">Abstract</button>
+        <button type="button" class="abstract btn btn-sm z-depth-0" aria-expanded="false" aria-controls="abstract-{{ entry.key }}">
+          {{ 'Abstract' | localize }}
+        </button>
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
@@ -239,7 +247,7 @@
         <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0">Code</a>
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0">{{ 'Code' | localize }}</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
@@ -327,7 +335,12 @@
     {% if entry.abstract %}
       <!-- Hidden abstract block -->
       <div class="abstract hidden" id="abstract-{{ entry.key }}" hidden>
-        <p>{{ entry.abstract }}</p>
+        {% assign abstract_zh = site.data.zh.abstracts[entry.preview] %}
+        {% if page.lang == 'zh-CN' and abstract_zh %}
+          <p>{{ abstract_zh }}</p>
+        {% else %}
+          <p lang="en">{{ entry.abstract }}</p>
+        {% endif %}
       </div>
     {% endif %}
 

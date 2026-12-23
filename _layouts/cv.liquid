@@ -3,22 +3,22 @@ layout: directory
 ---
 {% unless site.data.resume %}
   <div class="cv-layout">
-    <nav class="cv-index" aria-label="CV sections">
+    <nav class="cv-index" aria-label="{{ 'CV sections' | localize }}">
       {% if page.cv_pdf %}
         <a class="cv-download" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" download>
-          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download PDF
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> {{ 'Download PDF' | localize }}
         </a>
       {% endif %}
-      <select aria-label="Jump to CV section" hidden>
-        <option value="">Sections</option>
+      <select aria-label="{{ 'Jump to CV section' | localize }}" hidden>
+        <option value="">{{ 'Sections' | localize }}</option>
         {% for entry in site.data.cv %}
-          <option value="{{ entry.title | slugify }}">{{ entry.title }}</option>
+          <option value="{{ entry.title | slugify }}">{{ entry.title | localize }}</option>
         {% endfor %}
       </select>
       <ul>
         {% for entry in site.data.cv %}
           <li>
-            <a href="#{{ entry.title | slugify }}">{{ entry.title }}</a>
+            <a href="#{{ entry.title | slugify }}">{{ entry.title | localize }}</a>
           </li>
         {% endfor %}
       </ul>
@@ -26,7 +26,7 @@ layout: directory
     <div class="cv-sections">
       {% for entry in site.data.cv %}
         <section id="{{ entry.title | slugify }}" class="cv-section">
-          <h2>{{ entry.title }}</h2>
+          <h2>{{ entry.title | localize }}</h2>
           {% case entry.type %}
             {% when 'time_table' %}
               {% include cv/chronology.liquid %}
@@ -36,8 +36,8 @@ layout: directory
               <dl class="cv-facts">
                 {% for item in entry.contents %}
                   <div>
-                    <dt>{{ item.name | escape }}</dt>
-                    <dd>{{ item.value | escape }}</dd>
+                    <dt>{{ item.name | localize | escape }}</dt>
+                    <dd>{{ item.value | localize | escape }}</dd>
                   </div>
                 {% endfor %}
               </dl>
@@ -59,7 +59,7 @@ layout: directory
   <script defer src="{{ '/assets/js/cv.js' | relative_url | bust_file_cache }}"></script>
 {% else %}
   {% if page.cv_pdf %}
-    <a class="cv-download" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" download>Download PDF</a>
+    <a class="cv-download" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" download>{{ 'Download PDF' | localize }}</a>
   {% endif %}
   <div class="cv">
     {% for data in site.data.resume %}

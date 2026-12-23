@@ -15,34 +15,34 @@ layout: default
     </svg>
     <script defer src="{{ '/assets/js/profile-waves.js' | relative_url | bust_file_cache }}"></script>
     <div class="identity">
-      <h1 id="profile-name">
-        {{ site.first_name }}
-        {{ site.last_name }}
-      </h1>
+      <h1 id="profile-name">{% include author_name.liquid %}</h1>
       <p class="affiliation">
-        <strong>{{ page.subtitle }}</strong> <span>{{ page.affiliation }}</span>
+        <strong>{{ page.subtitle | localize }}</strong> <span>{{ page.affiliation | localize }}</span>
       </p>
     </div>
     {% if page.profile.image %}
       <div class="profile about-profile">
         {% assign photo = page.profile.image | prepend: 'assets/img/' %}
-        {% include figure.liquid loading="eager" path=photo class="img-fluid" sizes="(min-width: 576px) 128px, 104px" alt=page.profile.alt width=page.profile.width height=page.profile.height cache_bust=true %}
+        {% assign photo_alt = page.profile.alt | localize %}
+        {% include figure.liquid loading="eager" path=photo class="img-fluid" sizes="(min-width: 576px) 128px, 104px" alt=photo_alt width=page.profile.width height=page.profile.height cache_bust=true %}
       </div>
     {% endif %}
     <div class="bio">{{ content }}</div>
     {% if page.social %}
       <div class="profile-links">
-        <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+        <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ 'Email' | localize }}</a>
         {% if site.scholar_userid %}
           <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&amp;hl=zh-CN">
-            <i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar
+            <i class="ai ai-google-scholar" aria-hidden="true"></i> {{ 'Google Scholar' | localize }}
           </a>
         {% endif %}
         <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
         <a href="https://orcid.org/{{ site.orcid_id }}"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>
         {% assign cv_page = site.pages | where: 'layout', 'cv' | first %}
         {% if cv_page.cv_pdf %}
-          <a href="{{ cv_page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> CV (PDF)</a>
+          <a href="{{ cv_page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}"
+            ><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> {{ 'CV (PDF)' | localize -}}
+          </a>
         {% endif %}
       </div>
     {% endif %}
@@ -51,25 +51,27 @@ layout: default
   <div class="research-overview">
     {% if page.news and site.announcements.enabled %}
       <section aria-labelledby="news">
-        <h2 id="news">News</h2>
+        <h2 id="news">{{ 'News' | localize }}</h2>
         <ul class="news-list">
           {% for item in page.news limit: site.announcements.limit %}
+            {% assign news_text = item.text %}
+            {% if page.lang == 'zh-CN' %}{% assign news_text = item.text_zh | default: item.text %}{% endif %}
             <li>
-              <span class="when">{{ item.date }}</span>
-              <div>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+              <span class="when">{{ item.date | localize }}</span>
+              <div>{{ news_text | markdownify | remove: '<p>' | remove: '</p>' }}</div>
             </li>
           {% endfor %}
         </ul>
       </section>
     {% endif %}
     <section class="interests" aria-labelledby="interests">
-      <h2 id="interests">Research Interests</h2>
+      <h2 id="interests">{{ 'Research Interests' | localize }}</h2>
       <ul>
         {% for interest in site.data.interests %}
           <li>
-            <a href="{{ '/publications/' | relative_url }}#{{ interest.paper }}">
+            <a href="{{ '/publications/' | prepend: page.locale_prefix | relative_url }}#{{ interest.paper }}">
               <img src="{{ interest.icon | prepend: '/assets/img/' | relative_url }}" width="42" height="42" alt="">
-              {{ interest.name }}
+              {{ interest.name | localize }}
             </a>
           </li>
         {% endfor %}
@@ -77,11 +79,36 @@ layout: default
     </section>
   </div>
 
+  {% assign education = site.data.cv | where: 'title', 'Education' | first %}
+  {% if education.contents %}
+    <section class="home-education" aria-labelledby="education">
+      <div class="section-heading">
+        <h2 id="education">{{ education.title | localize }}</h2>
+        <a href="{{ '/cv/' | prepend: page.locale_prefix | relative_url }}#education">
+          {{- 'View CV' | localize }}
+          <span aria-hidden="true">→</span></a
+        >
+      </div>
+      <ul>
+        {% for degree in education.contents %}
+          <li>
+            <span class="when">{{ degree.year | localize }}</span>
+            <strong>{{ degree.title | localize | escape }}</strong>
+            <span>{{ degree.institution | localize | escape }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
   {% if page.selected_papers %}
     <section class="highlights" aria-labelledby="papers">
       <div class="section-heading">
-        <h2 id="papers">Selected Publications</h2>
-        <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+        <h2 id="papers">{{ 'Selected Publications' | localize }}</h2>
+        <a href="{{ '/publications/' | prepend: page.locale_prefix | relative_url }}">
+          {{- 'All publications' | localize }}
+          <span aria-hidden="true">→</span></a
+        >
       </div>
       {% include selected_papers.liquid %}
     </section>
@@ -89,14 +116,17 @@ layout: default
 
   <section class="honors" aria-labelledby="honors">
     <div class="section-heading">
-      <h2 id="honors">Selected Honors &amp; Awards</h2>
-      <a href="{{ '/cv/' | relative_url }}#honors-and-awards">Full list <span aria-hidden="true">→</span></a>
+      <h2 id="honors">{{ 'Honors and Awards' | localize }}</h2>
+      <a href="{{ '/cv/' | prepend: page.locale_prefix | relative_url }}#honors-and-awards">
+        {{- 'Full list' | localize }}
+        <span aria-hidden="true">→</span></a
+      >
     </div>
     {% assign awards = site.data.cv | where: 'title', 'Honors and Awards' | first %}
     <ul>
       {% for group in awards.contents limit: 3 %}
         <li>
-          <span class="when">{{ group.title }}</span> {{ group.items | first }}
+          <span class="when">{{ group.title }}</span> {{ group.items | first | localize }}
         </li>
       {% endfor %}
     </ul>

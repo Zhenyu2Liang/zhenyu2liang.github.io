@@ -11,7 +11,10 @@
     return { row: info.closest("li"), type: info.dataset.type, year: info.dataset.year, text: normalize(fields.join("|")) };
   });
   const years = document.querySelectorAll(".paper-list h2.bibliography");
-  let filter = "all";
+  const language = document.getElementById("language-toggle");
+  const params = new URLSearchParams(location.search);
+  search.value = params.get("q") || "";
+  let filter = Array.from(buttons).find((button) => button.dataset.filter === params.get("type"))?.dataset.filter || "all";
 
   function update() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).map(normalize);
@@ -36,7 +39,15 @@
       year.hidden = list.hidden = !list.querySelector("li:not([hidden])");
     }
     empty.hidden = visible > 0;
-    status.textContent = visible + (visible === 1 ? " publication" : " publications");
+    status.textContent =
+      document.documentElement.lang === "zh-CN" ? "共 " + visible + " 篇论文" : visible + (visible === 1 ? " publication" : " publications");
+    if (language) {
+      const target = new URL(language.href);
+      target.search = "";
+      if (filter !== "all") target.searchParams.set("type", filter);
+      if (search.value) target.searchParams.set("q", search.value);
+      language.href = target.href;
+    }
   }
 
   function reset() {

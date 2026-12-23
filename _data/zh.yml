@@ -1,0 +1,124 @@
+# Shared interface
+About: 首页
+Publications: 论文
+Service: 学术服务
+CV: 简历
+Main: 主导航
+Toggle navigation: 展开或收起导航
+(current): （当前页）
+Change theme: 切换主题
+Page not found: 找不到页面
+Looks like there has been a mistake. Nothing exists here.: 你访问的页面不存在。
+Zhenyu Liang: 梁振宇
+description: 梁振宇，香港理工大学博士研究生，研究方向为演化计算与多目标优化。
+footer: >-
+  使用 <a href="https://jekyllrb.com/">Jekyll</a> 和 <a href="https://github.com/alshedivat/al-folio">al-folio</a> 主题构建，由 <a href="https://pages.github.com/">GitHub Pages</a> 托管。
+
+# Home
+Ph.D. Student: 博士研究生
+The Hong Kong Polytechnic University: 香港理工大学
+Email: 邮箱
+Google Scholar: 谷歌学术
+CV (PDF): 英文简历（PDF）
+News: 近期动态
+Research Interests: 研究方向
+Evolutionary Computation: 演化计算
+GPU Acceleration: GPU 加速
+Multi-objective Optimization: 多目标优化
+Selected Publications: 代表性论文
+View CV: 查看简历
+All publications: 全部论文
+Full list: 查看全部
+Sep 2025: 2025 年 9 月
+Jul 2024: 2024 年 7 月
+
+# Publications
+abstracts:
+  rvea: >-
+    过去几十年，演化多目标优化取得了显著进展。然而，由于缺乏硬件加速，现有算法在大规模场景下常面临计算瓶颈。为此，我们提出了张量化参考向量引导演化算法（TensorRVEA），将关键数据结构和算子全部转为张量形式，以充分利用 GPU 的并行计算能力。在大种群、高维度的数值基准测试中，TensorRVEA 表现出稳定的计算性能，最高加速比超过 1000 倍。我们还将其应用于多目标神经演化，以解决机器人控制中的复杂任务，并通过替换多种张量化繁殖算子评估算法的可扩展性。实验结果表明，TensorRVEA 具有良好的可扩展性和鲁棒性。
+
+Publication type: 论文类型
+All: 全部
+Journals: 期刊
+Conferences: 会议
+Search publications: 搜索论文
+Search by title, author, venue, year or DOI: 按标题、作者、期刊、会议、年份或 DOI 搜索
+No matching publications.: 没有找到匹配的论文。
+Clear filters: 清除筛选
+Abstract: 摘要
+Code: 代码
+Stacked tensor grids above a GPU: GPU 上方堆叠的张量网格
+Reference directions and points on a three-objective trade-off surface: 三目标优化曲面上的参考方向与解集
+A generative network transforming a population of solutions: 通过生成网络变换候选解种群
+A robotic arm alongside a fan of reference vectors: 机械臂与扇形分布的参考向量
+A street scene compared with its semantic segmentation mask: 街景及其语义分割掩码
+A flow shop production line and a Gantt chart of scheduled jobs: 流水生产线与作业调度甘特图
+
+# CV
+Curriculum Vitae: 个人简历
+CV sections: 简历目录
+Download PDF: 下载英文 PDF
+Jump to CV section: 跳转至简历章节
+Sections: 选择章节
+Education: 教育经历
+Ph.D. in Data Science and Artificial Intelligence: 数据科学及人工智能博士研究生
+2025–present: 2025 年至今
+Hong Kong SAR: 中国香港
+"Advisor: Prof. Ran Cheng": 导师为程然教授
+Began in September 2025. Expected graduation in July 2029.: 2025 年 9 月入学，预计 2029 年 7 月毕业。
+M.Phil. in Electronic Science and Technology: 电子科学与技术硕士
+Southern University of Science and Technology: 南方科技大学
+Shenzhen, China: 中国深圳
+September 2022 to May 2025 · GPA 3.67/4.0 · Rank 9/67: 2022 年 9 月至 2025 年 5 月 · GPA 3.67/4.0 · 排名 9/67
+Proposed TensorRVEA and developed a general method for tensorizing evolutionary multi-objective optimization algorithms to run on GPUs.: 提出 TensorRVEA，并开发了一种通用的张量化方法，使演化多目标优化算法能够在 GPU 上并行运行。
+B.Sc. in Computer Science and Technology: 计算机科学与技术学士
+September 2016 to May 2020 · GPA 3.56/4.0 · Rank 57/157: 2016 年 9 月至 2020 年 5 月 · GPA 3.56/4.0 · 排名 57/157
+Contributed to research on data-driven evolutionary multi-objective optimization.: 参与数据驱动的演化多目标优化研究。
+Work Experience: 工作经历
+Student Counselor: 辅导员
+From August 2020 to August 2022, advised over 200 students on academic matters, daily life and mental health.: 2020 年 8 月至 2022 年 8 月，为 200 多名学生提供学业指导、日常生活支持与心理健康辅导。
+Developed and taught interdisciplinary general education courses.: 设计并讲授跨学科通识课程。
+Honors and Awards: 荣誉与奖励
+Champion, Huawei Developer Competition (APAC), Society & Sustainability Track: 华为开发者大赛亚太赛区社会与可持续发展赛道冠军
+Outstanding Graduate Student Cadre of SUSTech: 南方科技大学优秀研究生干部
+Outstanding Graduate Student of SUSTech: 南方科技大学优秀研究生
+Outstanding Student Leader of SUSTech: 南方科技大学优秀学生干部
+Outstanding Individual in the 2021 Guangdong Volunteer Program: 2021 年广东省志愿服务项目优秀个人
+Excellent Graduate of SUSTech: 南方科技大学优秀毕业生
+Highest Honors in Computer Science and Engineering: 计算机科学与工程专业最高荣誉
+Outstanding Graduate of Shuren College: 树仁书院优秀毕业生
+Second Prize, SUSTech Outstanding Student Scholarship: 南方科技大学优秀学生奖学金二等奖
+Second Prize, SUSTech Innovation and Entrepreneurship Competition (2018): 南方科技大学创新创业大赛二等奖（2018 年）
+Third Prize, SUSTech Outstanding Student Scholarship (2016, 2017 and 2018): 南方科技大学优秀学生奖学金三等奖（2016、2017、2018 年）
+Skills: 语言与技能
+Languages: 语言
+Mandarin (native), Cantonese (native), English (fluent): 普通话（母语）、粤语（母语）、英语（流利）
+Programming: 编程语言
+Software and tools: 软件与工具
+Document preparation: 文档排版
+
+# Service
+Professional Service: 学术服务
+Committee service: 学会任职
+Social Media Chair: 社交媒体主席
+IEEE Computational Intelligence Society Shenzhen Chapter: IEEE 计算智能学会深圳分会
+2023–present: 2023 年至今
+Competitions: 竞赛组织
+Multiobjective Neural Architecture Search Challenge for Real-Time Semantic Segmentation: 面向实时语义分割的多目标神经架构搜索挑战赛
+Competition on Multiobjective Neural Architecture Search: 多目标神经架构搜索竞赛
+Organizer · IEEE CEC: 组织者 · IEEE CEC
+Summer school: 暑期学校
+Co-Chair: 联合主席
+IEEE Computational Intelligence Society Summer School and Summit Forum: IEEE 计算智能学会暑期学校暨高峰论坛
+Journal reviewer: 期刊审稿
+Memberships: 学会会员
+IEEE Graduate Student Member: IEEE 研究生会员
+August 2022–present: 2022 年 8 月至今
+ACM Student Member: ACM 学生会员
+March 2024–present: 2024 年 3 月至今
+Invited talks: 特邀报告
+Invited Talks: 特邀报告
+GECCO 2024 main conference, Melbourne, Australia: GECCO 2024 主会 · 澳大利亚墨尔本
+July 2024: 2024 年 7 月
+IEEE CEC 2023 Competition, Chicago, USA: IEEE CEC 2023 竞赛 · 美国芝加哥
+June 2023: 2023 年 6 月

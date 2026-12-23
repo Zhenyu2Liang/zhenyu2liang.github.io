@@ -1,3 +1,22 @@
+// Keep the current section when following the static link to the other language.
+const languageLink = document.getElementById("language-toggle");
+languageLink?.addEventListener("click", () => {
+  const target = new URL(languageLink.href);
+  const current = document.querySelector(":target");
+  const visible = (el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.bottom > 80 && rect.top < window.innerHeight;
+  };
+  target.hash = current && visible(current) ? location.hash : "";
+  if (!target.hash && window.scrollY > 150) {
+    const sections = document.querySelectorAll(".paper-info, .academic-row, .home h2[id]");
+    const section = Array.from(sections).find(visible);
+    const cv = document.querySelector(".cv-index [aria-current]");
+    target.hash = section?.id || cv?.hash || "";
+  }
+  languageLink.href = target.href;
+});
+
 // Each publication can show one panel at a time. Native buttons also support Enter and Space.
 document.querySelectorAll(".paper-info .links").forEach((links) => {
   const controls = links.querySelectorAll("button[aria-controls]");

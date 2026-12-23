@@ -1,15 +1,18 @@
 <dl class="cv-facts">
   {% for content in entry.contents %}
     <div>
-      <dt>{{ content.title }}</dt>
+      <dt>{{ content.title | localize }}</dt>
       <dd>
         <ul>
           {% for subitem in content.items %}
             <li>
-              {{- subitem.title | default: subitem | escape -}}
-              {%- if subitem.institution %}, {{ subitem.institution | escape }}{% endif -%}
+              {{- subitem.title | default: subitem | localize | escape -}}
+              {%- if subitem.institution -%}
+                {%- if page.lang == 'zh-CN' %}，{% else %}, {% endif -%}
+                {{- subitem.institution | localize | escape -}}
+              {%- endif -%}
               {%- if subitem.abbr %} ({{ subitem.abbr }}){% endif -%}
-              {%- if subitem.year %} ({{ subitem.year }}){% endif -%}
+              {%- if subitem.year %} ({{ subitem.year | localize }}){% endif -%}
             </li>
           {% endfor %}
         </ul>
