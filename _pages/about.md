@@ -13,7 +13,7 @@ news:
   - date: Sep 2025
     text: I started my Ph.D. at **The Hong Kong Polytechnic University**.
   - date: "2025"
-    text: Our [EvoMO](publications/#10944658) paper was published in IEEE TEVC.
+    text: Our [EvoMO](publications/#10944658) paper appeared online in IEEE TEVC.
   - date: "2025"
     text: I won the **Huawei Developer Competition** (APAC), Society & Sustainability track.
   - date: Jul 2024
