@@ -22,6 +22,8 @@ selected_papers: true
 social: true
 ---
 
-I study how to speed up evolutionary algorithms on GPUs, especially when optimizing several objectives at once. My advisor is Prof. Ran Cheng in the Department of Data Science and Artificial Intelligence at PolyU.
+I am a Ph.D. student in the Department of Data Science and Artificial Intelligence at The Hong Kong Polytechnic University (PolyU), advised by Prof. Ran Cheng. My research focuses on **evolutionary computation** and **multi-objective optimization**.
 
-I received my B.Sc. and M.Phil. from Southern University of Science and Technology (SUSTech).
+I earned my bachelor’s degree in 2020 and my master’s degree in 2025, both from Southern University of Science and Technology (SUSTech) in Shenzhen, China.
+
+I serve as **Social Media Chair** of the IEEE Computational Intelligence Society Shenzhen Chapter.

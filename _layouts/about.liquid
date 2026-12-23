@@ -33,6 +33,11 @@ layout: default
     {% if page.social %}
       <div class="profile-links">
         <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+        {% if site.scholar_userid %}
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&amp;hl=zh-CN">
+            <i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar
+          </a>
+        {% endif %}
         <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
         <a href="https://orcid.org/{{ site.orcid_id }}"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>
         {% assign cv_page = site.pages | where: 'layout', 'cv' | first %}

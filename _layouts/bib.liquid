@@ -47,7 +47,7 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="paper-info col">
+  <div id="{{entry.key}}" class="paper-info col" data-type="{{ entry.type }}" data-year="{{ entry.year }}" data-topic="{{ entry.preview | escape }}">
     <!-- Title -->
     <div class="title">
       {% if entry.preview and entry.abbr -%}
@@ -198,16 +198,16 @@
         </button>
       {% endif %}
       {% if entry.abstract %}
-        <button type="button" class="abstract btn btn-sm z-depth-0" aria-expanded="false" aria-controls="abstract-{{ entry.key }}">Abs</button>
+        <button type="button" class="abstract btn btn-sm z-depth-0" aria-expanded="false" aria-controls="abstract-{{ entry.key }}">Abstract</button>
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false" aria-controls="bibtex-{{ entry.key }}">Bib</button>
+        <button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false" aria-controls="bibtex-{{ entry.key }}">BibTeX</button>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0">DOI</a>
+        <a href="https://doi.org/{{ entry.doi }}" class="doi btn btn-sm z-depth-0">DOI</a>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}

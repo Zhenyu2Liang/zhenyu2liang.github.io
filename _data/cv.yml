@@ -68,26 +68,46 @@
   type: nested_list
   contents:
     - title: Committee service
+      icon: people
       items:
-        - Social Media Chair, IEEE Computational Intelligence Society Shenzhen Chapter (2023–present)
-    - title: Competition organizer
+        - title: Social Media Chair
+          institution: IEEE Computational Intelligence Society Shenzhen Chapter
+          year: 2023–present
+    - title: Competitions
+      icon: trophy
       items:
-        - IEEE CEC 2024 Multiobjective Neural Architecture Search Challenge for Real-Time Semantic Segmentation
-        - IEEE CEC 2023 Competition on Multiobjective Neural Architecture Search
-    - title: Summer school organizer
+        - title: Multiobjective Neural Architecture Search Challenge for Real-Time Semantic Segmentation
+          institution: Organizer · IEEE CEC
+          year: "2024"
+        - title: Competition on Multiobjective Neural Architecture Search
+          institution: Organizer · IEEE CEC
+          year: "2023"
+    - title: Summer school
+      icon: school
       items:
-        - Co-Chair, 2023 IEEE Computational Intelligence Society Summer School and Summit Forum
+        - title: Co-Chair
+          institution: IEEE Computational Intelligence Society Summer School and Summit Forum
+          year: "2023"
     - title: Journal reviewer
+      icon: journal
       items:
-        - IEEE Transactions on Evolutionary Computation (TEVC)
-        - IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI)
-        - IEEE Transactions on Cognitive and Developmental Systems (TCDS)
-        - Applied Soft Computing (ASOC)
-        - Complex & Intelligent Systems (CAIS)
+        - title: IEEE Transactions on Evolutionary Computation
+          abbr: TEVC
+        - title: IEEE Transactions on Emerging Topics in Computational Intelligence
+          abbr: TETCI
+        - title: IEEE Transactions on Cognitive and Developmental Systems
+          abbr: TCDS
+        - title: Applied Soft Computing
+          abbr: ASOC
+        - title: Complex & Intelligent Systems
+          abbr: CAIS
     - title: Memberships
+      icon: badge
       items:
-        - IEEE Graduate Student Member (August 2022–present)
-        - ACM Student Member (March 2024–present)
+        - title: IEEE Graduate Student Member
+          year: August 2022–present
+        - title: ACM Student Member
+          year: March 2024–present
 
 - title: Invited Talks
   type: time_table

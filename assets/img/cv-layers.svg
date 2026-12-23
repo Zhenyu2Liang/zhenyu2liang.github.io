@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 144" fill="none">
+  <defs>
+    <linearGradient id="flow">
+      <stop stop-color="#247cc0" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#247cc0"/>
+      <stop offset=".74" stop-color="#059688"/>
+      <stop offset="1" stop-color="#059688" stop-opacity="0"/>
+    </linearGradient>
+    <g id="plane" stroke="currentColor" stroke-linejoin="round">
+      <path d="m0 0 88-30 88 30-88 30z" fill="currentColor" fill-opacity=".08" stroke-width="1.4"/>
+      <path d="m11-3.75 88 30m-77-33.75 88 30m-77-33.75 88 30m-77-33.75 88 30m-77-33.75 88 30m-77-33.75 88 30m-77-33.75 88 30" opacity=".52" stroke-width=".7"/>
+      <path d="m11 3.75 88-30m-77 33.75 88-30m-77 33.75 88-30m-77 33.75 88-30m-77 33.75 88-30m-77 33.75 88-30m-77 33.75 88-30" opacity=".52" stroke-width=".7"/>
+    </g>
+    <path id="trace" d="M0 51h112l57 18h47m176 0h26l60-22h42"/>
+  </defs>
+  <g stroke="url(#flow)" stroke-width="1.1">
+    <use xlink:href="#trace" y="-25"/>
+    <use xlink:href="#trace"/>
+    <use xlink:href="#trace" y="25"/>
+    <path d="M0 124h106l67-27 43-28m176 25 50 17h78M0 10h138l78 34m176 0 80-28h48" stroke-dasharray="2 4"/>
+  </g>
+  <use xlink:href="#plane" x="216" y="94" color="#0d9488"/>
+  <use xlink:href="#plane" x="216" y="69" color="#198fba"/>
+  <use xlink:href="#plane" x="216" y="44" color="#217abb"/>
+  <g fill="#217abb">
+    <circle cx="112" cy="51" r="3.5"/><circle cx="216" cy="44" r="3.5"/><circle cx="304" cy="14" r="3.5"/><circle cx="169" cy="94" r="3"/>
+  </g>
+  <g fill="#0d9488">
+    <circle cx="392" cy="94" r="3.5"/><circle cx="418" cy="69" r="3"/><circle cx="304" cy="124" r="3.5"/><circle cx="442" cy="111" r="3"/>
+  </g>
+</svg>

@@ -5,7 +5,7 @@ evomo:
 nsga3:
   position: right top
   alt: Reference directions and points on a three-objective trade-off surface
-generative:
+evogo:
   position: left center
   alt: A generative network transforming a population of solutions
 rvea:
