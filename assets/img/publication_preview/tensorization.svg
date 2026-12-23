@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 180">
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#f2f9ff"/><stop offset="1" stop-color="#d8eafa"/></linearGradient>
+  <linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#5db7df"/><stop offset="1" stop-color="#155799"/></linearGradient>
+  <linearGradient id="green" x2="1" y2=".8"><stop stop-color="#79ded7"/><stop offset="1" stop-color="#0b929f"/></linearGradient>
+  <pattern id="dot" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".75" fill="#669cbc" opacity=".34"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H300V180H0z"/><path fill="url(#dot)" d="M0 0H300V180H0z"/>
+<defs>
+  <g id="layer" stroke-linejoin="round">
+    <path fill="#14548f" d="M-58 0 0 29 58 0V6L0 36-58 6Z"/>
+    <path d="M-58 0 0-29 58 0 0 29Z" stroke="#fff" stroke-width="1.2"/>
+    <path d="M-43.5-7.25 14.5 21.75M-29-14.5 29 14.5M-14.5-21.75 43.5 7.25M-43.5 7.25 14.5-21.75M-29 14.5 29-14.5M-14.5 21.75 43.5-7.25" stroke="#fff" opacity=".8"/>
+  </g>
+  <g id="pop"><circle r="5"/><circle cx="17" r="5"/><circle cx="34" r="5"/></g>
+</defs>
+<g stroke="#6896b9" stroke-width="1.4" fill="none" stroke-dasharray="3 3">
+  <path d="M83 63C114 63 104 48 137 48M83 86H137M83 113C114 113 104 130 137 130"/>
+</g>
+<g transform="translate(36 64)">
+  <use xlink:href="#pop" fill="#1d6cae"/><use xlink:href="#pop" y="16" fill="#4ca2cc"/>
+  <use xlink:href="#pop" y="32" fill="#169fa7"/><use xlink:href="#pop" y="48" fill="#276490"/>
+</g>
+<g transform="translate(195 51)">
+  <use xlink:href="#layer" y="74" fill="url(#blue)"/>
+  <use xlink:href="#layer" y="49" fill="url(#green)"/>
+  <use xlink:href="#layer" y="24" fill="url(#blue)"/>
+  <use xlink:href="#layer" fill="url(#blue)"/>
+</g>
+</svg>

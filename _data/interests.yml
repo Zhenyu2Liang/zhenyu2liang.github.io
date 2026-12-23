@@ -1,0 +1,9 @@
+- name: Evolutionary Computation
+  icon: evolution.svg
+  project: tensorrvea
+- name: GPU Acceleration
+  icon: gpu.svg
+  project: tensorization
+- name: Multi-objective Optimization
+  icon: pareto.svg
+  project: segmentation

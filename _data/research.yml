@@ -1,0 +1,22 @@
+- id: tensorization
+  title: Tensorizing evolutionary algorithms
+  venue: IEEE TEVC · 2025
+  image: tensorization.svg
+  alt: A population of candidate solutions grouped into a stack of tensors for parallel processing
+  summary: A multi-objective optimizer compares many candidate solutions in every generation. We developed a general method for expressing these operations as tensor computations so a GPU can process many candidates in parallel.
+  paper: "10944658"
+- id: tensorrvea
+  title: TensorRVEA
+  venue: GECCO · 2024
+  image: rvea.svg
+  alt: Reference vectors dividing an objective space into regions with selected candidates along the trade-off curve
+  summary: We reformulated the reference vector guided evolutionary algorithm (RVEA) using tensors. We tested it on large populations and applied it to evolving neural controllers for robots.
+  paper: liang2024tensorrvea
+  code: https://github.com/EMI-Group/tensorrvea
+- id: segmentation
+  title: Real-time semantic segmentation
+  venue: GECCO Companion · 2024
+  image: segmentation.svg
+  alt: A street scene and its corresponding segmentation mask
+  summary: Real-time segmentation models must label every pixel while meeting a tight time budget. We developed a benchmark suite for studying the trade-offs between competing objectives in this task.
+  paper: 10.1145/3638530.3654389

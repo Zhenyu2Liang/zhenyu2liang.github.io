@@ -1,75 +1,88 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+<div class="post container">
+  <section class="intro" aria-labelledby="profile-name">
+    <div class="identity">
+      <h1 id="profile-name">
+        {{ site.first_name }}
         {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile about-profile mx-auto {% if page.profile.align == 'left' %}float-sm-left mr-sm-3{% else %}float-sm-right ml-sm-3{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid rounded' %}
-          {% endif %}
-          {% assign profile_alt = page.profile.alt | default: page.profile.image %}
-          {% assign sizes = '(min-width: 576px) 128px, 104px' %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt
-            width=page.profile.width height=page.profile.height cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+      </h1>
+      <p class="affiliation">
+        <strong>{{ page.subtitle }}</strong> <span>{{ page.affiliation }}</span>
+      </p>
+    </div>
+    {% if page.profile.image %}
+      <div class="profile about-profile">
+        {% assign photo = page.profile.image | prepend: 'assets/img/' %}
+        {% include figure.liquid loading="eager" path=photo class="img-fluid" sizes="(min-width: 576px) 128px, 104px" alt=page.profile.alt width=page.profile.width height=page.profile.height cache_bust=true %}
       </div>
     {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
+    <div class="bio">{{ content }}</div>
     {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+      <div class="profile-links">
+        <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+        <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        <a href="https://orcid.org/{{ site.orcid_id }}"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>
+        {% assign cv_page = site.pages | where: 'layout', 'cv' | first %}
+        {% if cv_page.cv_pdf %}
+          <a href="{{ cv_page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> CV (PDF)</a>
+        {% endif %}
       </div>
     {% endif %}
-  </article>
+  </section>
+
+  <div class="research-overview">
+    {% if page.news and site.announcements.enabled %}
+      <section aria-labelledby="news">
+        <h2 id="news">News</h2>
+        <ul class="news-list">
+          {% for item in page.news limit: site.announcements.limit %}
+            <li>
+              <span class="when">{{ item.date }}</span>
+              <div>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    <section class="interests" aria-labelledby="interests">
+      <h2 id="interests">Research Interests</h2>
+      <ul>
+        {% for interest in site.data.interests %}
+          <li>
+            <a href="{{ '/projects/' | relative_url }}#{{ interest.project }}">
+              <img src="{{ interest.icon | prepend: '/assets/img/' | relative_url }}" width="42" height="42" alt="">
+              {{ interest.name }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  {% if page.selected_papers %}
+    <section class="highlights" aria-labelledby="papers">
+      <div class="section-heading">
+        <h2 id="papers">Selected Publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+      </div>
+      {% include selected_papers.liquid %}
+    </section>
+  {% endif %}
+
+  <section class="honors" aria-labelledby="honors">
+    <div class="section-heading">
+      <h2 id="honors">Selected Honors &amp; Awards</h2>
+      <a href="{{ '/cv/' | relative_url }}#honors-and-awards">Full list <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign awards = site.data.cv | where: 'title', 'Honors and Awards' | first %}
+    <ul>
+      {% for group in awards.contents limit: 3 %}
+        <li>
+          <span class="when">{{ group.title }}</span> {{ group.items | first }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
 </div>

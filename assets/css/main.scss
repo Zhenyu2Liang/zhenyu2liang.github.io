@@ -9,6 +9,7 @@
 @use "base";
 @use "distill";
 @use "cv";
+@use "academic";
 
 @use "font-awesome/variables" as fa with ($fa-font-path: variables.$fa-font-path);
 @use "font-awesome/fontawesome";
