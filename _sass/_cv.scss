@@ -90,6 +90,26 @@ a.cv-download {
     position: relative;
     padding-left: 26px;
 
+    &.with-logo {
+      padding-left: 46px;
+
+      &::before {
+        display: none;
+      }
+
+      &:not(:last-child)::after {
+        top: 40px;
+        left: 18px;
+        bottom: 6px;
+      }
+
+      .school-badge {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    }
+
     &::before {
       content: "";
       position: absolute;

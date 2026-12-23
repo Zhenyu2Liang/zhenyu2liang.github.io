@@ -94,7 +94,10 @@ layout: default
           <li>
             <span class="when">{{ degree.year | localize }}</span>
             <strong>{{ degree.title | localize | escape }}</strong>
-            <span>{{ degree.institution | localize | escape }}</span>
+            <span class="school">
+              {% include school-logo.liquid school=degree.logo %}
+              <span>{{ degree.institution | localize | escape }}</span>
+            </span>
           </li>
         {% endfor %}
       </ul>

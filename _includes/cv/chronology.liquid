@@ -1,6 +1,11 @@
 <ol class="cv-chronology">
   {% for item in entry.contents %}
-    <li>
+    <li
+      {% if item.logo %}
+        class="with-logo"
+      {% endif %}
+    >
+      {% include school-logo.liquid school=item.logo %}
       <div class="cv-role">
         <h3>{{ item.title | localize | escape }}</h3>
         <span class="when">{{ item.year | localize }}</span>

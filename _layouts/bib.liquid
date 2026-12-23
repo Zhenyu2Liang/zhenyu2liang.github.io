@@ -221,6 +221,28 @@
 
     <!-- Links/Buttons -->
     <div class="links">
+      {% if entry.pdf %}
+        {% if entry.pdf contains '://' %}
+          <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0">PDF</a>
+        {% else %}
+          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0">PDF</a>
+        {% endif %}
+      {% elsif entry.arxiv %}
+        <a href="https://arxiv.org/pdf/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">PDF</a>
+      {% endif %}
+      {% if entry.arxiv %}
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
+      {% endif %}
+      {% if entry.html %}
+        {% if entry.html contains '://' %}
+          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0">{{ 'Full text' | localize }}</a>
+        {% else %}
+          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0">{{ 'Full text' | localize }}</a>
+        {% endif %}
+      {% endif %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0">{{ 'Code' | localize }}</a>
+      {% endif %}
       {% if entry.award %}
         <button type="button" class="award btn btn-sm z-depth-0" aria-expanded="false" aria-controls="award-{{ entry.key }}">
           {{ entry.award_name | default: 'Awarded' }}
@@ -231,28 +253,11 @@
           {{ 'Abstract' | localize }}
         </button>
       {% endif %}
-      {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
-      {% endif %}
       {% if entry.bibtex_show %}
         <button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false" aria-controls="bibtex-{{ entry.key }}">BibTeX</button>
       {% endif %}
       {% if entry.doi %}
         <a href="https://doi.org/{{ entry.doi }}" class="doi btn btn-sm z-depth-0">DOI</a>
-      {% endif %}
-      {% if entry.html %}
-        {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0">HTML</a>
-        {% else %}
-          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0">HTML</a>
-        {% endif %}
-      {% endif %}
-      {% if entry.pdf %}
-        {% if entry.pdf contains '://' %}
-          <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0">PDF</a>
-        {% else %}
-          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0">PDF</a>
-        {% endif %}
       {% endif %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}
@@ -268,9 +273,6 @@
       {% endif %}
       {% if entry.blog %}
         <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0">Blog</a>
-      {% endif %}
-      {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0">{{ 'Code' | localize }}</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}

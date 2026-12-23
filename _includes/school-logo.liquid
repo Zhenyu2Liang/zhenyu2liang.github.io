@@ -1,0 +1,12 @@
+{% if include.school %}
+  <span class="school-badge">
+    <img
+      class="school-logo school-logo-{{ include.school }}"
+      src="{{ include.school | append: '.png' | prepend: '/assets/institutions/' | relative_url | bust_file_cache }}"
+      alt=""
+      width="34"
+      height="34"
+      decoding="async"
+    >
+  </span>
+{% endif %}

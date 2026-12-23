@@ -3,6 +3,7 @@
   contents:
     - title: Ph.D. in Data Science and Artificial Intelligence
       institution: The Hong Kong Polytechnic University
+      logo: polyu
       year: 2025–present
       location: Hong Kong SAR
       description:
@@ -10,6 +11,7 @@
         - Began in September 2025. Expected graduation in July 2029.
     - title: M.Phil. in Electronic Science and Technology
       institution: Southern University of Science and Technology
+      logo: sustech
       year: 2022–2025
       location: Shenzhen, China
       description:
@@ -17,6 +19,7 @@
         - Proposed TensorRVEA and developed a general method for tensorizing evolutionary multi-objective optimization algorithms to run on GPUs.
     - title: B.Sc. in Computer Science and Technology
       institution: Southern University of Science and Technology
+      logo: sustech
       year: 2016–2020
       location: Shenzhen, China
       description:

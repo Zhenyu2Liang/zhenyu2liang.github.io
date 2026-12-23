@@ -374,6 +374,30 @@ body.fixed-top-nav {
   }
 }
 
+.school-badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: white;
+
+  .school-logo {
+    flex: none;
+    object-fit: cover;
+  }
+
+  // Account for the transparent margins in the university's source image.
+  .school-logo-sustech {
+    width: 46px;
+    height: 46px;
+    max-width: none;
+  }
+}
+
 .home-education {
   padding-bottom: 30px;
 
@@ -385,9 +409,15 @@ body.fixed-top-nav {
   li {
     display: grid;
     grid-template-columns: 8rem 1fr 1fr;
-    gap: 0 18px;
-    align-items: baseline;
+    gap: 4px 18px;
+    align-items: center;
     font-size: 0.95rem;
+  }
+
+  .school {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   strong {
@@ -401,6 +431,7 @@ body.fixed-top-nav {
     }
 
     .when {
+      align-self: start;
       grid-row: span 2;
     }
   }
@@ -632,11 +663,18 @@ body:has(#figure-viewer[open]) {
       }
     }
 
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
     .links .btn {
       text-transform: none;
       font-size: 0.8rem;
-      padding: 3px 12px;
-      margin: 8px 6px 0 0;
+      padding: 3px 10px;
+      margin: 0;
       border-radius: 5px;
     }
 
@@ -792,13 +830,27 @@ body:has(#figure-viewer[open]) {
       padding: 4px 11px;
       font-size: 0.84rem;
       font-weight: 500;
-      margin-top: 10px;
       border-radius: 6px;
       line-height: 1.5;
     }
 
     .links .doi::after {
       content: " ↗";
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .publications ol.bibliography > li .links {
+    gap: 5px;
+
+    .btn {
+      padding: 5px clamp(5px, calc(10vw - 27px), 10px);
+    }
+
+    &:has(button.abstract) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 }
