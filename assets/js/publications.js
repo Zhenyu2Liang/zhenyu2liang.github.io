@@ -7,7 +7,7 @@
   const normalize = (str) => str.toLowerCase().replace(/[-–\s]+/g, "");
   const papers = Array.from(document.querySelectorAll(".paper-list .paper-info"), (info) => {
     const fields = Array.from(info.querySelectorAll(".title, .author, .periodical"), (field) => field.textContent);
-    fields.push(info.id, info.dataset.topic, info.querySelector(".title a")?.href);
+    fields.push(info.closest(".paper-entry").id, info.dataset.topic, info.querySelector(".title a")?.href);
     return { row: info.closest("li"), type: info.dataset.type, year: info.dataset.year, text: normalize(fields.join("|")) };
   });
   const years = document.querySelectorAll(".paper-list h2.bibliography");
@@ -15,6 +15,15 @@
   const params = new URLSearchParams(location.search);
   search.value = params.get("q") || "";
   let filter = Array.from(buttons).find((button) => button.dataset.filter === params.get("type"))?.dataset.filter || "all";
+
+  function filteredUrl(href) {
+    const url = new URL(href);
+    if (filter === "all") url.searchParams.delete("type");
+    else url.searchParams.set("type", filter);
+    if (search.value) url.searchParams.set("q", search.value);
+    else url.searchParams.delete("q");
+    return url;
+  }
 
   function update() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).map(normalize);
@@ -41,35 +50,38 @@
     empty.hidden = visible > 0;
     status.textContent =
       document.documentElement.lang === "zh-CN" ? "共 " + visible + " 篇论文" : visible + (visible === 1 ? " publication" : " publications");
-    if (language) {
-      const target = new URL(language.href);
-      target.search = "";
-      if (filter !== "all") target.searchParams.set("type", filter);
-      if (search.value) target.searchParams.set("q", search.value);
-      language.href = target.href;
-    }
+    if (language) language.href = filteredUrl(language.href).href;
+  }
+
+  function applyFilters() {
+    update();
+    if (location.protocol === "file:") return;
+    const url = filteredUrl(location.href);
+    // A hidden paper anchor would undo the filter on the next page load.
+    if (document.querySelector("li[hidden] .paper-entry:target")) url.hash = "";
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
   }
 
   function reset() {
     search.value = "";
     filter = "all";
-    update();
+    applyFilters();
   }
 
   for (const button of buttons) {
     button.addEventListener("click", () => {
       filter = button.dataset.filter;
-      update();
+      applyFilters();
     });
   }
-  search.addEventListener("input", update);
+  search.addEventListener("input", applyFilters);
   empty.querySelector("button").addEventListener("click", () => {
     reset();
     search.focus();
   });
   // A link from the homepage must also work after a filtered list is restored.
   function revealTarget() {
-    const target = document.querySelector(".paper-info:target");
+    const target = document.querySelector(".paper-entry:target");
     if (target?.closest("li[hidden]")) {
       reset();
       target.scrollIntoView();

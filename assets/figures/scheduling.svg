@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 606 304" width="606" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">No-wait flow shop schedule</title>
+  <desc id="desc">Three jobs pass through M1, M2 and M3 with no wait between operations. Completion times are 6.5, 9.5 and 14. Redrawn from Jiang et al., Journal of Computer Applications, 2024, Figure 1.</desc>
+  <defs>
+    <pattern id="idle" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#f0f4f8"/>
+      <path d="M-3 3 3 -3 M0 12 12 0 M9 15 15 9" stroke="#aec0d1" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="606" height="304" fill="white"/>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#193854">
+    <g transform="translate(70 12)">
+      <rect width="32" height="20" rx="3" fill="#215d99"/><text x="42" y="18">Job 1</text>
+      <rect x="132" width="32" height="20" rx="3" fill="#008578"/><text x="174" y="18">Job 2</text>
+      <rect x="264" width="32" height="20" rx="3" fill="#ffbf69"/><text x="306" y="18">Job 3</text>
+      <rect x="396" width="32" height="20" rx="3" fill="url(#idle)"/><text x="438" y="18">Idle</text>
+    </g>
+    <!-- A horizontal unit of time is 36 px. Labels give the work and speed of each operation. -->
+    <g transform="translate(62 54)">
+      <path d="M54 0v190 M90 0v190 M162 0v190 M234 0v190 M342 0v190 M432 0v190 M504 0v190" stroke="#bbcedc" stroke-dasharray="5 5"/>
+      <path d="M0 0v190h526m-7 -5 8 5 -8 5" fill="none" stroke="#193854" stroke-width="2"/>
+      <g stroke="#fff" stroke-width="2">
+        <path d="M0 126h54v54H0zM54 66h36v54H54zM90 6h144v54H90z" fill="#215d99"/>
+        <path d="M54 126h108v54H54zM162 66h72v54H162zM234 6h108v54H234z" fill="#008578"/>
+        <path d="M162 126h180v54H162zM342 66h90v54h-90zM432 6h72v54h-72z" fill="#ffbf69"/>
+        <path d="M90 66h72v54H90zM234 66h108v54H234zM342 6h90v54h-90z" fill="url(#idle)"/>
+      </g>
+      <g text-anchor="middle">
+        <g font-weight="bold">
+          <text x="-31" y="40">M3</text><text x="-31" y="100">M2</text><text x="-31" y="160">M1</text>
+          <g fill="white" font-size="19">
+            <text x="27" y="160">3/2</text><text x="72" y="100">1/1</text><text x="162" y="40">4/1</text>
+            <text x="108" y="160">6/2</text><text x="198" y="100">2/1</text><text x="288" y="40">3/1</text>
+          </g>
+          <text x="252" y="160">5/1</text><text x="387" y="100">5/2</text><text x="468" y="40">2/1</text>
+        </g>
+        <g font-size="19">
+          <text y="214">0</text><text x="54" y="214">1.5</text><text x="90" y="214">2.5</text>
+          <text x="162" y="214">4.5</text><text x="234" y="214">6.5</text><text x="342" y="214">9.5</text>
+          <text x="432" y="214">12</text><text x="504" y="214">14</text>
+        </g>
+        <text x="252" y="243">Time</text>
+      </g>
+    </g>
+  </g>
+</svg>

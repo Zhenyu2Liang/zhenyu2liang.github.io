@@ -1,25 +1,52 @@
-# Two columns and three rows in assets/img/publication_preview/papers.webp.
 evomo:
   keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速
-  position: left top
-  alt: Stacked tensor grids above a GPU
+  source: https://arxiv.org/pdf/2503.20286#page=6
+  figure: Fig. 1 (right)
+  caption: TensorMOEA/D environmental selection
+  panels:
+    - file: evomo.png
+      alt: Tensor dataflow for batched neighborhood updates in TensorMOEA/D
 nsga3:
   keywords: 演化计算 进化计算 高维多目标优化 张量化 GPU 加速
-  position: right top
-  alt: Reference directions and points on a three-objective trade-off surface
+  source: https://arxiv.org/pdf/2504.06067#page=3
+  figure: Figs. 1 & 2
+  caption: TensorNSGA-III selection
+  panels:
+    - file: nsga3-association.png
+      alt: Associating individuals with reference points by perpendicular distance
+    - file: nsga3-selection.png
+      alt: Random selection using indicator, mark and cache tensors
 evogo:
   keywords: 演化计算 进化计算 生成式优化 生成学习 数据驱动 演化优化
-  position: left center
-  alt: A generative network transforming a population of solutions
+  source: https://arxiv.org/pdf/2508.00380#page=5
+  figure: Fig. 1
+  caption: EvoGO framework
+  panels:
+    - file: evogo.png
+      alt: Data preparation, model training and population generation in EvoGO
 rvea:
   keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速 参考向量
-  position: right center
-  alt: A robotic arm alongside a fan of reference vectors
+  source: https://arxiv.org/pdf/2404.01159#page=3
+  figure: Figs. 1 & 3
+  caption: TensorRVEA selection and performance
+  panels:
+    - file: rvea-selection.png
+      alt: Reference vectors and angles used for selection in RVEA
+    - file: rvea-runtime.png
+      alt: Time per generation on CPU and GPU as the DTLZ1 population size increases
 segmentation:
   keywords: 多目标优化 基准测试 实时语义分割
-  position: left bottom
-  alt: A street scene compared with its semantic segmentation mask
+  source: https://arxiv.org/pdf/2404.16266#page=2
+  figure: Fig. 1
+  caption: Architecture encoding
+  panels:
+    - file: segmentation.png
+      alt: Encoding a segmentation network as a fixed-length sequence of 32 integers
 scheduling:
   keywords: 多目标优化 流水车间调度 演化计算 进化计算 GPU 加速
-  position: right bottom
-  alt: A flow shop production line and a Gantt chart of scheduled jobs
+  source: https://www.joca.cn/EN/Y2024/V44/I5/1364#figureClass16300
+  figure: Adapted from Fig. 1
+  caption: No-wait flow shop schedule
+  panels:
+    - file: scheduling.svg
+      alt: Three jobs pass through three machines without waiting between operations

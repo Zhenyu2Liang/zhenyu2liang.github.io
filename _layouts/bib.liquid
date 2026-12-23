@@ -1,17 +1,42 @@
 ---
 ---
-<div class="row">
+<div class="row paper-entry" id="{{ entry.key }}">
   {% if site.enable_publication_thumbnails %}
     <div class="col-sm-2 paper-art {% if entry.preview %}preview{% else %}abbr{% endif %}">
       {% if entry.preview %}
         {% assign art = site.data.paper_art[entry.preview] %}
         {% if art %}
-          <span
+          <a
             class="paper-illustration"
-            role="img"
-            aria-label="{{ art.alt | localize | escape }}"
-            style="background-position: {{ art.position }}"
-          ></span>
+            href="{{ art.source | escape }}"
+            data-caption="{{ art.caption | localize | escape }}"
+            data-figure="{{ art.figure | localize | escape }}"
+            aria-label="{{ 'Enlarge figure' | localize }} · {{ art.caption | localize | escape }}"
+          >
+            <span class="figure-panels">
+              {% for panel in art.panels %}
+                <img
+                  src="{{ panel.file | prepend: '/assets/figures/' | relative_url | bust_file_cache }}"
+                  alt="{{ panel.alt | localize | escape }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {% endfor %}
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="10" cy="10" r="7"/>
+              <path d="m15 15 6 6M7 10h6m-3-3v6"/>
+            </svg>
+          </a>
         {% elsif entry.preview contains '://' %}
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}" alt="{{ entry.title | escape }}">
         {% else %}
@@ -46,9 +71,7 @@
     </div>
   {% endif %}
 
-  <!-- Entry bib key -->
   <div
-    id="{{entry.key}}"
     class="paper-info col"
     data-type="{{ entry.type }}"
     data-year="{{ entry.year }}"

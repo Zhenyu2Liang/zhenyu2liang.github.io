@@ -9,13 +9,48 @@ languageLink?.addEventListener("click", () => {
   };
   target.hash = current && visible(current) ? location.hash : "";
   if (!target.hash && window.scrollY > 150) {
-    const sections = document.querySelectorAll(".paper-info, .academic-row, .home h2[id]");
+    const sections = document.querySelectorAll(".paper-entry, .academic-row, .home h2[id]");
     const section = Array.from(sections).find(visible);
     const cv = document.querySelector(".cv-index [aria-current]");
     target.hash = section?.id || cv?.hash || "";
   }
   languageLink.href = target.href;
 });
+
+// Without dialog support the thumbnail links directly to the source paper.
+const figureViewer = document.getElementById("figure-viewer");
+if (figureViewer?.showModal) {
+  const panels = figureViewer.querySelector(".figure-panels");
+  const scrollArea = figureViewer.querySelector(".figure-scroll");
+  const zoom = figureViewer.querySelector(".figure-zoom");
+  function setZoom(enabled) {
+    zoom.setAttribute("aria-pressed", String(enabled));
+    scrollArea.scrollTo(0, 0);
+  }
+  zoom.addEventListener("click", () => setZoom(zoom.getAttribute("aria-pressed") !== "true"));
+  document.querySelectorAll("a.paper-illustration").forEach((link) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      figureViewer.querySelector("#figure-caption").textContent = link.dataset.caption;
+      figureViewer.querySelector(".figure-credit span").textContent = link.dataset.figure;
+      figureViewer.querySelector(".figure-credit a").href = link.href;
+      const images = Array.from(link.querySelectorAll("img"), (image) => {
+        const full = image.cloneNode();
+        full.loading = "eager";
+        return full;
+      });
+      panels.replaceChildren(...images);
+      setZoom(false);
+      figureViewer.showModal();
+      figureViewer.scrollTop = 0;
+    });
+  });
+  figureViewer.addEventListener("click", (event) => {
+    if (event.target === figureViewer) figureViewer.close();
+  });
+}
 
 // Each publication can show one panel at a time. Native buttons also support Enter and Space.
 document.querySelectorAll(".paper-info .links").forEach((links) => {

@@ -47,12 +47,29 @@ No matching publications.: 没有找到匹配的论文。
 Clear filters: 清除筛选
 Abstract: 摘要
 Code: 代码
-Stacked tensor grids above a GPU: GPU 上方堆叠的张量网格
-Reference directions and points on a three-objective trade-off surface: 三目标优化曲面上的参考方向与解集
-A generative network transforming a population of solutions: 通过生成网络变换候选解种群
-A robotic arm alongside a fan of reference vectors: 机械臂与扇形分布的参考向量
-A street scene compared with its semantic segmentation mask: 街景及其语义分割掩码
-A flow shop production line and a Gantt chart of scheduled jobs: 流水生产线与作业调度甘特图
+Enlarge figure: 放大查看
+Double magnification: 放大两倍
+View source: 查看原文
+Close figure: 关闭大图
+Fig. 1 (right): 图 1 右图
+TensorMOEA/D environmental selection: TensorMOEA/D 环境选择
+Tensor dataflow for batched neighborhood updates in TensorMOEA/D: TensorMOEA/D 邻域批量更新的张量数据流
+Figs. 1 & 2: 图 1、2
+TensorNSGA-III selection: TensorNSGA-III 选择机制
+Associating individuals with reference points by perpendicular distance: 按垂直距离将个体关联到参考点
+Random selection using indicator, mark and cache tensors: 基于指示、标记与缓存张量的随机选择
+Fig. 1: 图 1
+EvoGO framework: EvoGO 算法框架
+Data preparation, model training and population generation in EvoGO: EvoGO 的数据准备、模型训练与种群生成过程
+Figs. 1 & 3: 图 1、3
+TensorRVEA selection and performance: TensorRVEA 选择机制与计算性能
+Reference vectors and angles used for selection in RVEA: RVEA 选择过程中的参考向量与夹角
+Time per generation on CPU and GPU as the DTLZ1 population size increases: DTLZ1 种群规模增大时 CPU 与 GPU 的每代运行时间
+Architecture encoding: 网络架构编码
+Encoding a segmentation network as a fixed-length sequence of 32 integers: 用 32 个整数构成的定长序列编码语义分割网络
+Adapted from Fig. 1: 据图 1 重绘
+No-wait flow shop schedule: 无等待流水车间调度
+Three jobs pass through three machines without waiting between operations: 三个工件依次通过三台机器，工序之间无需等待
 
 # CV
 Curriculum Vitae: 个人简历

@@ -50,6 +50,25 @@
     <!-- Footer -->
     {% include footer.liquid %}
 
+    {% if content contains 'paper-illustration' %}
+      <dialog id="figure-viewer" aria-labelledby="figure-caption">
+        <div class="figure-toolbar">
+          <strong id="figure-caption"></strong>
+          <button type="button" class="figure-zoom" aria-pressed="false" aria-label="{{ 'Double magnification' | localize }}">2×</button>
+          <form method="dialog">
+            <button type="submit" aria-label="{{ 'Close figure' | localize }}" autofocus>×</button>
+          </form>
+        </div>
+        <div class="figure-scroll" tabindex="0">
+          <div class="figure-panels"></div>
+        </div>
+        <div class="figure-credit">
+          <span></span>
+          <a target="_blank" rel="noopener noreferrer">{{ 'View source' | localize }} ↗</a>
+        </div>
+      </dialog>
+    {% endif %}
+
     <!-- JavaScripts -->
     {% include scripts/jquery.liquid %}
     {% include scripts/bootstrap.liquid %}
