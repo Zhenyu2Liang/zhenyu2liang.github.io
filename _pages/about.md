@@ -1,25 +1,21 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Moto. Etc.
-
+subtitle: Ph.D. Student · The Hong Kong Polytechnic University
 profile:
   align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
-
-news: true # includes a list of news items
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+  image: zhenyu-liang.jpg
+  alt: Zhenyu Liang
+  width: 1887
+  height: 2358
+news: false
+selected_papers: true
+social: true
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+I am a Ph.D. student in the Department of Data Science and Artificial Intelligence at The Hong Kong Polytechnic University, advised by Prof. Ran Cheng. My research focuses on evolutionary computation and multi-objective optimization.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+I study how GPUs can speed up evolutionary search. My coauthors and I developed [TensorRVEA]({{ '/publications/' | relative_url }}#liang2024tensorrvea) and applied it to robotic control. We then developed a [general tensorization method]({{ '/publications/' | relative_url }}#10944658) for multi-objective evolutionary algorithms.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+I received my B.Sc. in Computer Science and Technology in 2020 and my M.Phil. in Electronic Science and Technology in 2025, both from Southern University of Science and Technology (SUSTech). Since 2023, I have served as Social Media Chair of the IEEE Computational Intelligence Society Shenzhen Chapter.

@@ -7,6 +7,13 @@ on:
       - main
     paths:
       - "assets/**"
+      - "**/*.bib"
+      - "**/*.scss"
+      - "**/*.sass"
+      - "**/*.rb"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - "robots.txt"
       - "**.html"
       - "**.js"
       - "**.liquid"
@@ -31,6 +38,13 @@ on:
       - main
     paths:
       - "assets/**"
+      - "**/*.bib"
+      - "**/*.scss"
+      - "**/*.sass"
+      - "**/*.rb"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - "robots.txt"
       - "**.html"
       - "**.js"
       - "**.liquid"
@@ -64,7 +78,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2.2"
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main

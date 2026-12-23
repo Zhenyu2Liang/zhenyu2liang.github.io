@@ -9,6 +9,8 @@ layout: default
         {% if page.cv_pdf %}
           <a
             href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
+            aria-label="Download CV (PDF)"
+            title="Download CV (PDF)"
             target="_blank"
             rel="noopener noreferrer"
             class="float-right"
@@ -38,6 +40,10 @@ layout: default
                 {% include cv/time_table.liquid %}
               {% elsif entry.type == 'list_groups' %}
                 {% include cv/list_groups.liquid %}
+              {% elsif entry.type == 'publications' %}
+                <div class="publications">
+                  {% bibliography --group_by none %}
+                </div>
               {% else %}
                 {{ entry.contents }}
               {% endif %}

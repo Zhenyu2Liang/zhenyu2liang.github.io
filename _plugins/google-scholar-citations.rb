@@ -20,19 +20,22 @@ module Jekyll
     def render(context)
       article_id = context[@article_id.strip]
       scholar_id = context[@scholar_id.strip]
+      return "N/A" if article_id.blank? || scholar_id.blank?
+
+      key = [scholar_id, article_id]
       article_url = "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=#{scholar_id}&citation_for_view=#{scholar_id}:#{article_id}"
 
       begin
           # If the citation count has already been fetched, return it
-          if GoogleScholarCitationsTag::Citations[article_id]
-            return GoogleScholarCitationsTag::Citations[article_id]
+          if Citations.key?(key)
+            return Citations[key]
           end
 
           # Sleep for a random amount of time to avoid being blocked
           sleep(rand(1.5..3.5))
 
           # Fetch the article page
-          doc = Nokogiri::HTML(URI.open(article_url, "User-Agent" => "Ruby/#{RUBY_VERSION}"))
+          doc = Nokogiri::HTML(URI.open(article_url, "User-Agent" => "Ruby/#{RUBY_VERSION}", open_timeout: 5, read_timeout: 8))
 
           # Attempt to extract the "Cited by n" string from the meta tags
           citation_count = 0
@@ -60,7 +63,7 @@ module Jekyll
 
         citation_count = Helpers.number_to_human(citation_count, :format => '%n%u', :precision => 2, :units => { :thousand => 'K', :million => 'M', :billion => 'B' })
 
-      rescue Exception => e
+      rescue StandardError => e
         # Handle any errors that may occur during fetching
         citation_count = "N/A"
 
@@ -69,7 +72,7 @@ module Jekyll
       end
 
 
-      GoogleScholarCitationsTag::Citations[article_id] = citation_count
+      Citations[key] = citation_count
       return "#{citation_count}"
     end
   end

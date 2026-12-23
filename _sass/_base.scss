@@ -2,6 +2,8 @@
  * Styles for the base elements of the theme.
  ******************************************************************************/
 
+@use "variables" as *;
+
 // Typography
 
 p,
@@ -23,6 +25,28 @@ hr {
   border-top: 1px solid var(--global-divider-color);
 }
 
+.post-title,
+.post-title span,
+.post h2,
+.cv .card .card-title,
+.publications .title {
+  color: var(--global-heading-color);
+}
+
+.post-header .desc,
+.post-description,
+.publications .periodical,
+.publications .periodical em {
+  color: var(--global-text-color-light);
+}
+
+.post article > .clearfix a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
 table {
   td,
   th {
@@ -39,7 +63,7 @@ table.table a {
   color: var(--global-theme-color);
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-hover-color);
     text-decoration: underline;
   }
 
@@ -215,6 +239,15 @@ ul.task-list input[type="checkbox"] {
   margin-right: 1rem;
 }
 
+.profile.about-profile {
+  width: 104px;
+  max-width: 100%;
+
+  @media (min-width: 576px) {
+    width: 128px;
+  }
+}
+
 @media (min-width: 576px) {
   .profile {
     width: 30%;
@@ -382,17 +415,19 @@ ul.task-list input[type="checkbox"] {
   text-align: center;
 
   .contact-icons {
-    font-size: 4rem;
+    font-size: 2.25rem;
 
     a {
+      margin: 0 0.3rem;
+
       i::before {
-        color: var(--global-text-color);
+        color: var(--global-theme-color);
         transition-property: all 0.2s ease-in-out;
       }
 
       &:hover {
         i::before {
-          color: var(--global-theme-color);
+          color: var(--global-hover-color);
         }
       }
     }
@@ -436,6 +471,7 @@ ul.task-list input[type="checkbox"] {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
+  border-top: 1px solid var(--global-divider-color);
   font-size: 0.75rem;
 
   .container {
@@ -449,8 +485,8 @@ footer.fixed-bottom {
     color: var(--global-footer-link-color);
 
     &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
+      color: var(--global-hover-color);
+      text-decoration: underline;
     }
   }
 }
@@ -474,14 +510,16 @@ footer.sticky-bottom {
   .card {
     background-color: var(--global-card-bg-color);
     border: 1px solid var(--global-divider-color);
+    box-shadow: 0 2px 8px rgba(16, 45, 73, 0.06);
 
     .list-group-item {
       background-color: inherit;
       border-color: var(--global-divider-color);
 
       .badge {
-        color: var(--global-card-bg-color) !important;
-        background-color: var(--global-theme-color) !important;
+        color: var(--global-theme-color) !important;
+        background-color: var(--global-accent-bg) !important;
+        box-shadow: none;
       }
     }
   }
@@ -676,7 +714,9 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
+    font-size: 1.35rem;
+    font-weight: 500;
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -704,12 +744,14 @@ footer.sticky-bottom {
 
         abbr {
           display: inline-block;
-          background-color: var(--global-theme-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
+          background-color: var(--global-accent-bg);
+          color: var(--global-theme-color) !important;
+          box-shadow: none;
+          padding: 0.35rem 0.75rem;
+          letter-spacing: 0.035em;
 
           a {
-            color: white;
+            color: inherit;
 
             &:hover {
               text-decoration: none;
@@ -738,7 +780,8 @@ footer.sticky-bottom {
         }
 
         > em {
-          border-bottom: 1px solid;
+          color: var(--global-heading-color);
+          font-weight: 500;
           font-style: normal;
         }
 
@@ -756,16 +799,19 @@ footer.sticky-bottom {
 
       .links {
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
+          color: var(--global-theme-color);
+          border: 1px solid var(--global-button-border);
+          font-weight: 500;
           padding-left: 1rem;
           padding-right: 1rem;
           padding-top: 0.25rem;
           padding-bottom: 0.25rem;
           margin-left: 0;
 
-          &:hover {
-            color: var(--global-theme-color);
+          &:hover,
+          &:focus-visible {
+            background-color: var(--global-accent-bg);
+            color: var(--global-hover-color);
             border-color: var(--global-theme-color);
           }
         }
@@ -809,6 +855,25 @@ footer.sticky-bottom {
           font-size: 1em;
           line-height: 1.4em;
           padding: 10px;
+        }
+      }
+
+      .bibtex pre {
+        text-align: left;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background-color: var(--global-footer-bg-color);
+
+        code,
+        code span {
+          color: var(--global-text-color);
+        }
+
+        code .nc,
+        code .na {
+          color: var(--global-theme-color);
+          font-weight: 600;
+          text-decoration: none;
         }
       }
 
