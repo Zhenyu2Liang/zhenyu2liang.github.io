@@ -4,17 +4,14 @@
   {% if site.enable_publication_thumbnails %}
     <div class="col-sm-2 paper-art {% if entry.preview %}preview{% else %}abbr{% endif %}">
       {% if entry.preview %}
-        {% assign research = site.data.research | where: 'image', entry.preview | first %}
-        {% if research %}
-          <a href="{{ '/projects/' | relative_url }}#{{ research.id }}" aria-label="Project: {{ research.title }}">
-            <img
-              width="300"
-              height="180"
-              loading="lazy"
-              src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
-              alt="{{ research.alt }}"
-            >
-          </a>
+        {% assign art = site.data.paper_art[entry.preview] %}
+        {% if art %}
+          <span
+            class="paper-illustration"
+            role="img"
+            aria-label="{{ art.alt | escape }}"
+            style="background-position: {{ art.position }}"
+          ></span>
         {% elsif entry.preview contains '://' %}
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}" alt="{{ entry.title | escape }}">
         {% else %}
@@ -94,7 +91,7 @@
         {%- endif -%}
 
         {%- if forloop.length > 1 -%}
-          {% if forloop.first == false %},&nbsp;{% endif %}
+          {% unless forloop.first %}{{ ', ' }}{% endunless %}
           {%- if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif -%}
         {% endif %}
         {%- if author_is_self -%}
@@ -109,8 +106,7 @@
               {{ author.last -}}
             </a>
           {%- else -%}
-            {{ author.first }}
-            {{ author.last }}
+            {{- author.first | append: ' ' | append: author.last -}}
           {% endif %}
         {%- endif -%}
       {% endfor %}
@@ -156,9 +152,9 @@
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{entry.journal}}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>In {{entry.booktitle}}</em> {% endcapture %}
+      {% capture entrytype %}<em>In {{entry.booktitle}}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
-      {% capture entrytype %}<em>{{entry.school}}</em> {% endcapture %}
+      {% capture entrytype %}<em>{{entry.school}}</em>{% endcapture %}
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}

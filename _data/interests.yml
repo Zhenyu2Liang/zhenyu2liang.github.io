@@ -1,9 +1,9 @@
 - name: Evolutionary Computation
   icon: evolution.svg
-  project: tensorrvea
+  paper: liang2024tensorrvea
 - name: GPU Acceleration
   icon: gpu.svg
-  project: tensorization
+  paper: "10944658"
 - name: Multi-objective Optimization
   icon: pareto.svg
-  project: segmentation
+  paper: 10.1145/3638530.3654389

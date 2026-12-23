@@ -3,6 +3,11 @@ layout: default
 ---
 <div class="post container">
   <section class="intro" aria-labelledby="profile-name">
+    <svg class="profile-waves" viewBox="0 0 840 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="none" stroke="currentColor" stroke-width="1"></path>
+      <path fill="currentColor"></path>
+    </svg>
+    <script defer src="{{ '/assets/js/profile-waves.js' | relative_url | bust_file_cache }}"></script>
     <div class="identity">
       <h1 id="profile-name">
         {{ site.first_name }}
@@ -51,7 +56,7 @@ layout: default
       <ul>
         {% for interest in site.data.interests %}
           <li>
-            <a href="{{ '/projects/' | relative_url }}#{{ interest.project }}">
+            <a href="{{ '/publications/' | relative_url }}#{{ interest.paper }}">
               <img src="{{ interest.icon | prepend: '/assets/img/' | relative_url }}" width="42" height="42" alt="">
               {{ interest.name }}
             </a>
