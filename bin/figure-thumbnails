@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Rebuild after adding or replacing a publication figure. Keep the original for the dialog.
+set -euo pipefail
+cd "$(dirname "$0")/../assets/figures"
+mkdir -p thumbs
+shopt -s nullglob
+for image in *.png *.jpg *.jpeg; do
+  convert "$image" -resize '520x304>' -strip -quality 88 -define webp:method=6 "thumbs/$image.webp"
+done

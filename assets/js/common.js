@@ -38,11 +38,18 @@ if (figureViewer?.showModal) {
       figureViewer.querySelector(".figure-credit a").href = link.href;
       const thumbnails = link.querySelectorAll("img");
       const images = Array.from(thumbnails, (image) => {
-        const full = image.cloneNode();
+        const full = new Image();
+        full.alt = image.alt;
         if (thumbnails.length === 1) {
           full.onload = () => full.style.setProperty("--figure-ratio", full.naturalWidth / full.naturalHeight);
         }
-        full.loading = "eager";
+        if (image.dataset.fullSrc) {
+          full.onerror = () => {
+            full.onerror = null;
+            full.src = image.src;
+          };
+        }
+        full.src = image.dataset.fullSrc || image.src;
         return full;
       });
       panels.replaceChildren(...images);

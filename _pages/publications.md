@@ -13,6 +13,7 @@ nav_order: 2
     <button type="button" data-filter="all" aria-pressed="true">{{ 'All' | localize }} <span></span></button>
     <button type="button" data-filter="article" aria-pressed="false">{{ 'Journals' | localize }} <span></span></button>
     <button type="button" data-filter="inproceedings" aria-pressed="false">{{ 'Conferences' | localize }} <span></span></button>
+    <button type="button" data-filter="preprint" aria-pressed="false">{{ 'Preprints' | localize }} <span></span></button>
   </div>
   <label class="paper-search">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>

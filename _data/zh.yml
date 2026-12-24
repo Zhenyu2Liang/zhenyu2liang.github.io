@@ -41,6 +41,8 @@ Publication type: 论文类型
 All: 全部
 Journals: 期刊
 Conferences: 会议
+Preprints: 预印本
+Preprint: 预印本
 Search publications: 搜索论文
 Search by title, author, venue, year or DOI: 按标题、作者、期刊、会议、年份或 DOI 搜索
 No matching publications.: 没有找到匹配的论文。
@@ -52,6 +54,10 @@ Enlarge figure: 放大查看
 Double magnification: 放大两倍
 View source: 查看原文
 Close figure: 关闭大图
+Semantics-guided automatic tensorization in EvoCoCo: EvoCoCo 的语义引导自动张量化流程
+EvoCoCo reconstructs algorithm semantics, plans tensor operations and refines candidate implementations using execution feedback: EvoCoCo 重建算法语义，规划张量运算，并根据执行反馈改进候选实现
+Task delegation and software evolution in EvoX Genesis: EvoX Genesis 的任务分派与软件演化
+Agents work on nested directories and submit changes for review before integration into a shared version history: 智能体分别在多层目录中工作，提交的修改经审核后合入共享版本历史
 "EvoMO: environmental selection in TensorMOEA/D": EvoMO 中 TensorMOEA/D 的环境选择
 Pseudocode and tensor dataflow for environmental selection in TensorMOEA/D: TensorMOEA/D 环境选择的伪代码与张量数据流
 Fig. 1: 图 1

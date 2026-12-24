@@ -15,8 +15,16 @@
           >
             <span class="figure-panels">
               {% for panel in art.panels %}
+                {% assign original = panel.file | prepend: '/assets/figures/' | relative_url | bust_file_cache %}
+                {% assign preview = panel.file | prepend: '/assets/figures/thumbs/' | append: '.webp' %}
+                {% assign thumbnail = site.static_files | where: 'path', preview | first %}
                 <img
-                  src="{{ panel.file | prepend: '/assets/figures/' | relative_url | bust_file_cache }}"
+                  {% if thumbnail %}
+                    src="{{ preview | relative_url | bust_file_cache }}"
+                    data-full-src="{{ original }}"
+                  {% else %}
+                    src="{{ original }}"
+                  {% endif %}
                   alt="{{ panel.alt | localize | escape }}"
                   loading="lazy"
                   decoding="async"
@@ -71,9 +79,15 @@
     </div>
   {% endif %}
 
+  {% assign paper_type = entry.type %}
+  {% assign arxiv_id = entry.arxiv %}
+  {% if entry.type == 'misc' and entry.archiveprefix == 'arXiv' and entry.eprint %}
+    {% assign paper_type = 'preprint' %}
+    {% assign arxiv_id = entry.eprint %}
+  {% endif %}
   <div
     class="paper-info col"
-    data-type="{{ entry.type }}"
+    data-type="{{ paper_type }}"
     data-year="{{ entry.year }}"
     data-topic="{{ entry.preview | escape }} {{ site.data.paper_art[entry.preview].keywords | escape }}"
   >
@@ -178,7 +192,9 @@
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
-    {% if entry.type == 'article' %}
+    {% if paper_type == 'preprint' %}
+      {% capture entrytype %}<em>{{ 'Preprint' | localize }}</em> · arXiv:{{ arxiv_id }}{% endcapture %}
+    {% elsif entry.type == 'article' %}
       {% capture entrytype %}<em>{{entry.journal}}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{entry.booktitle}}</em>{% endcapture %}
@@ -227,11 +243,11 @@
         {% else %}
           <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0">PDF</a>
         {% endif %}
-      {% elsif entry.arxiv %}
-        <a href="https://arxiv.org/pdf/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">PDF</a>
+      {% elsif arxiv_id %}
+        <a href="https://arxiv.org/pdf/{{ arxiv_id }}" class="btn btn-sm z-depth-0">PDF</a>
       {% endif %}
-      {% if entry.arxiv %}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
+      {% if arxiv_id %}
+        <a href="https://arxiv.org/abs/{{ arxiv_id }}" class="btn btn-sm z-depth-0">arXiv</a>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}

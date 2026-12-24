@@ -1,3 +1,19 @@
+evococo:
+  keywords: 自动张量化 语义引导 多智能体 演化计算 多目标优化 GPU Evolutionary Code Conversion
+  source: https://arxiv.org/pdf/2609.02387#page=4
+  figure: Fig. 1
+  caption: Semantics-guided automatic tensorization in EvoCoCo
+  panels:
+    - file: evococo.png
+      alt: EvoCoCo reconstructs algorithm semantics, plans tensor operations and refines candidate implementations using execution feedback
+genesis:
+  keywords: EvoX Genesis 持久递归世界 软件演化 自主软件演化 多智能体 软件工程
+  source: https://arxiv.org/pdf/2608.10450#page=5
+  figure: Fig. 1
+  caption: Task delegation and software evolution in EvoX Genesis
+  panels:
+    - file: genesis.png
+      alt: Agents work on nested directories and submit changes for review before integration into a shared version history
 evomo:
   keywords: 演化计算 进化计算 演化多目标优化 张量化 GPU 加速 TensorMOEA/D TensorMOEAD
   source: https://arxiv.org/pdf/2503.20286#page=6

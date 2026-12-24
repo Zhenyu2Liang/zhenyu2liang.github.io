@@ -1,6 +1,15 @@
 // Personal site
 $display: Georgia, "Times New Roman", serif;
 
+// Latin variable font from @fontsource-variable/roboto 5.3.1.
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   font-family: "Roboto", "Segoe UI", sans-serif;
   font-weight: 400;
@@ -861,6 +870,14 @@ body:has(#figure-viewer[open]) {
 }
 
 @media (max-width: 420px) {
+  html:lang(en) .paper-tools [role="group"] {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    button {
+      justify-content: center;
+    }
+  }
+
   .publications ol.bibliography > li .links {
     gap: 5px;
 
@@ -988,6 +1005,7 @@ footer.sticky-bottom {
     [role="group"] {
       width: 100%;
       justify-content: space-between;
+      flex-wrap: wrap;
     }
     button {
       padding: 8px clamp(5px, 2vw, 12px);
