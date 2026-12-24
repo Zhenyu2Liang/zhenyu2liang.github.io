@@ -48,5 +48,17 @@ jobs:
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --verbose --no-progress './**/*.md' './**/*.html'
+          # Skip unpublished template examples and Liquid-only links. The site
+          # workflow checks rendered URLs, including the bilingual 404 pages.
+          # In source, the homepage's publications/ links target publications.md.
+          args: >-
+            --exclude-path README.md
+            --exclude-path _pages/404.md
+            --exclude-path _pages/blog.md
+            --exclude-path _pages/projects.md
+            --exclude-path _pages/about_einstein.md
+            --exclude-path _news
+            --exclude-path _posts
+            --exclude-path _projects
+            --remap '/_pages/publications(#.*)?$ /_pages/publications.md$1'
+            --verbose --no-progress './**/*.md' './**/*.html'
