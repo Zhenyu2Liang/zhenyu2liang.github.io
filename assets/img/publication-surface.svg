@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -6 520 172" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#237bc0" stop-opacity="0"/>
+      <stop offset=".37" stop-color="#237bc0"/>
+      <stop offset=".82" stop-color="#079e94"/>
+      <stop offset="1" stop-color="#079e94" stop-opacity="0"/>
+    </linearGradient>
+    <path id="slice" d="M0 77C83 18 113 117 204 68S319 8 380 52 452 97 520 66"/>
+    <g id="bundle">
+      <use xlink:href="#slice"/>
+      <use xlink:href="#slice" transform="matrix(1 -.008 0 1 0 4)"/>
+      <use xlink:href="#slice" transform="matrix(1 -.016 0 1 0 8)"/>
+      <use xlink:href="#slice" transform="matrix(1 -.024 0 1 0 12)"/>
+      <use xlink:href="#slice" transform="matrix(1 -.032 0 1 0 16)"/>
+    </g>
+  </defs>
+  <g stroke="url(#ink)" stroke-width=".85" opacity=".76">
+    <use xlink:href="#bundle" transform="translate(0 -8)"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.04 0 1 0 12)"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.08 0 1 0 32)"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.12 0 1 0 52)"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.16 0 1 0 72)"/>
+  </g>
+  <path d="M0 45C87 133 163 -15 254 74S408 -2 520 79" stroke="url(#ink)" stroke-dasharray="2 4" opacity=".8"/>
+  <g fill="#0b9488">
+    <circle cx="254" cy="74" r="4"/><circle cx="380" cy="65" r="3.5"/><circle cx="428" cy="72" r="2.5"/>
+  </g>
+  <g fill="#217ab6">
+    <circle cx="204" cy="60" r="3"/><circle cx="147" cy="97" r="4"/><circle cx="296" cy="38" r="3"/>
+  </g>
+</svg>
